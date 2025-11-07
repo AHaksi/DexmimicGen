@@ -1,0 +1,355 @@
+<mujoco model="xhand_left">
+    <statistic center="0.3 0 0.4" extent="1"/>
+    <compiler angle="radian" meshdir="./" autolimits="true"/>
+
+    <visual>
+        <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0"/>
+        <rgba haze="0.15 0.25 0.35 1"/>
+        <global azimuth="120" elevation="20"/>
+    </visual>
+
+    <default>
+        <joint damping="1"/>
+        <motor ctrllimited="true" ctrlrange="-3 3" gear="1"/>
+        <position ctrllimited="true" kp="10"/>
+    </default>
+
+    <asset>
+        <!-- 手掌基础部件 -->
+        <mesh name="l_palm_vis" file="meshes/xhand/left_hand_link.STL"/>
+        <mesh name="l_palm_col" file="meshes/xhand/left_hand_link.STL"/>
+        
+        <mesh name="l_hand_ee_vis" file="meshes/xhand/left_hand_ee_link.STL"/>
+        <mesh name="l_hand_ee_col" file="meshes/xhand/left_hand_ee_link.STL"/>
+        
+        <mesh name="l_hand_back_vis" file="meshes/xhand/left_hand_back_link.STL"/>
+        <mesh name="l_hand_back_col" file="meshes/xhand/left_hand_back_link.STL"/>
+
+        <!-- 拇指部件 -->
+        <mesh name="l_thumb_bend_vis" file="meshes/xhand/left_hand_thumb_bend_link.STL"/>
+        <mesh name="l_thumb_bend_col" file="meshes/xhand/left_hand_thumb_bend_link.STL"/>
+
+        <mesh name="l_thumb_rota1_vis" file="meshes/xhand/left_hand_thumb_rota_link1.STL"/>
+        <mesh name="l_thumb_rota1_col" file="meshes/xhand/left_hand_thumb_rota_link1.STL"/>
+
+        <mesh name="l_thumb_rotaback1_vis" file="meshes/xhand/left_hand_thumb_rotaback_link1.STL"/>
+        <mesh name="l_thumb_rotaback1_col" file="meshes/xhand/left_hand_thumb_rotaback_link1.STL"/>
+
+        <mesh name="l_thumb_rota2_vis" file="meshes/xhand/left_hand_thumb_rota_link2.STL"/>
+        <mesh name="l_thumb_rota2_col" file="meshes/xhand/left_hand_thumb_rota_link2.STL"/>
+
+        <mesh name="l_thumb_rotaback2_vis" file="meshes/xhand/left_hand_thumb_rotaback_link2.STL"/>
+        <mesh name="l_thumb_rotaback2_col" file="meshes/xhand/left_hand_thumb_rotaback_link2.STL"/>
+
+        <mesh name="l_thumb_tip_vis" file="meshes/xhand/left_hand_thumb_rota_tip.STL"/>
+        <mesh name="l_thumb_tip_col" file="meshes/xhand/left_hand_thumb_rota_tip.STL"/>
+
+        <!-- 食指部件 -->
+        <mesh name="l_index_bend_vis" file="meshes/xhand/left_hand_index_bend_link.STL"/>
+        <mesh name="l_index_bend_col" file="meshes/xhand/left_hand_index_bend_link.STL"/>
+
+        <mesh name="l_index_rota1_vis" file="meshes/xhand/left_hand_index_rota_link1.STL"/>
+        <mesh name="l_index_rota1_col" file="meshes/xhand/left_hand_index_rota_link1.STL"/>
+
+        <mesh name="l_index_rotaback1_vis" file="meshes/xhand/left_hand_index_rotaback_link1.STL"/>
+        <mesh name="l_index_rotaback1_col" file="meshes/xhand/left_hand_index_rotaback_link1.STL"/>
+
+        <mesh name="l_index_rota2_vis" file="meshes/xhand/left_hand_index_rota_link2.STL"/>
+        <mesh name="l_index_rota2_col" file="meshes/xhand/left_hand_index_rota_link2.STL"/>
+
+        <mesh name="l_index_rotaback2_vis" file="meshes/xhand/left_hand_index_rotaback_link2.STL"/>
+        <mesh name="l_index_rotaback2_col" file="meshes/xhand/left_hand_index_rotaback_link2.STL"/>
+
+        <mesh name="l_index_tip_vis" file="meshes/xhand/left_hand_index_rota_tip.STL"/>
+        <mesh name="l_index_tip_col" file="meshes/xhand/left_hand_index_rota_tip.STL"/>
+
+        <!-- 中指部件 -->
+        <mesh name="l_middle1_vis" file="meshes/xhand/left_hand_mid_link1.STL"/>
+        <mesh name="l_middle1_col" file="meshes/xhand/left_hand_mid_link1.STL"/>
+
+        <mesh name="l_middle_back1_vis" file="meshes/xhand/left_hand_midback_link1.STL"/>
+        <mesh name="l_middle_back1_col" file="meshes/xhand/left_hand_midback_link1.STL"/>
+
+        <mesh name="l_middle2_vis" file="meshes/xhand/left_hand_mid_link2.STL"/>
+        <mesh name="l_middle2_col" file="meshes/xhand/left_hand_mid_link2.STL"/>
+
+        <mesh name="l_middle_back2_vis" file="meshes/xhand/left_hand_midback_link2.STL"/>
+        <mesh name="l_middle_back2_col" file="meshes/xhand/left_hand_midback_link2.STL"/>
+
+        <mesh name="l_middle_tip_vis" file="meshes/xhand/left_hand_mid_tip.STL"/>
+        <mesh name="l_middle_tip_col" file="meshes/xhand/left_hand_mid_tip.STL"/>
+
+        <!-- 无名指部件 -->
+        <mesh name="l_ring1_vis" file="meshes/xhand/left_hand_ring_link1.STL"/>
+        <mesh name="l_ring1_col" file="meshes/xhand/left_hand_ring_link1.STL"/>
+
+        <mesh name="l_ring_back1_vis" file="meshes/xhand/left_hand_ringback_link1.STL"/>
+        <mesh name="l_ring_back1_col" file="meshes/xhand/left_hand_ringback_link1.STL"/>
+
+        <mesh name="l_ring2_vis" file="meshes/xhand/left_hand_ring_link2.STL"/>
+        <mesh name="l_ring2_col" file="meshes/xhand/left_hand_ring_link2.STL"/>
+
+        <mesh name="l_ring_back2_vis" file="meshes/xhand/left_hand_ringback_link2.STL"/>
+        <mesh name="l_ring_back2_col" file="meshes/xhand/left_hand_ringback_link2.STL"/>
+
+        <mesh name="l_ring_tip_vis" file="meshes/xhand/left_hand_ring_tip.STL"/>
+        <mesh name="l_ring_tip_col" file="meshes/xhand/left_hand_ring_tip.STL"/>
+
+        <!-- 小指部件 -->
+        <mesh name="l_pinky1_vis" file="meshes/xhand/left_hand_pinky_link1.STL"/>
+        <mesh name="l_pinky1_col" file="meshes/xhand/left_hand_pinky_link1.STL"/>
+
+        <mesh name="l_pinky_back1_vis" file="meshes/xhand/left_hand_pinkyback_link1.STL"/>
+        <mesh name="l_pinky_back1_col" file="meshes/xhand/left_hand_pinkyback_link1.STL"/>
+
+        <mesh name="l_pinky2_vis" file="meshes/xhand/left_hand_pinky_link2.STL"/>
+        <mesh name="l_pinky2_col" file="meshes/xhand/left_hand_pinky_link2.STL"/>
+
+        <mesh name="l_pinky_back2_vis" file="meshes/xhand/left_hand_pinkyback_link2.STL"/>
+        <mesh name="l_pinky_back2_col" file="meshes/xhand/left_hand_pinkyback_link2.STL"/>
+
+        <mesh name="l_pinky_tip_vis" file="meshes/xhand/left_hand_pinky_tip.STL"/>
+        <mesh name="l_pinky_tip_col" file="meshes/xhand/left_hand_pinky_tip.STL"/>
+
+        <!-- 材质定义 -->
+        <material name="site_left_hand" rgba="0.1882 0.1882 0.1882 0"/>
+        <material name="l_base_material" rgba="0.055 0.055 0.063 1.0"/>
+        <material name="l_white_material" rgba="0.941 0.941 0.941 1.0"/>
+        <material name="l_thumb_material" rgba="0.055 0.055 0.063 1.0"/>
+        <material name="l_index_material" rgba="0.055 0.055 0.063 1.0"/>
+        <material name="l_middle_material" rgba="0.055 0.055 0.063 1.0"/>
+        <material name="l_ring_material" rgba="0.055 0.055 0.063 1.0"/>
+        <material name="l_pinky_material" rgba="0.055 0.055 0.063 1.0"/>
+        <material name="l_thumb_distal_material" rgba="0.055 0.055 0.063 1.0"/>
+    </asset>
+
+    <worldbody>
+        <body name="left_hand" pos="0 0 0" quat="0.7071068 0.7071068 0 0">
+            <site name="ft_frame" pos="0 0 0" size="0.01 0.01 0.01" rgba="1 0 0 0" type="sphere" group="1"/>
+            <inertial diaginertia="0 0 0" mass="0" pos="0 0 0"/>
+            
+            <body name="eef" pos="0 0 0" quat="0.707 0. -0.707 0.">
+                <site name="grip_site" pos="0 0 0" size="0.01 0.01 0.01" rgba="1 1 0 1" type="sphere" group="2"/>
+                <site name="ee_x" pos="0.1 0 0" size="0.005 .1" quat="0.707105 0 0.707108 0" rgba="1 0 0 0" type="cylinder" group="1"/>
+                <site name="ee_y" pos="0 0.1 0" size="0.005 .1" quat="0.707105 0.707108 0 0" rgba="0 1 0 0" type="cylinder" group="1"/>
+                <site name="ee_z" pos="0 0 0.1" size="0.005 .1" quat="1 0 0 0" rgba="0 0 1 0" type="cylinder" group="1"/>
+                <site name="grip_site_cylinder" pos="0 0 0" quat="-0.5 -0.5 -0.5 0.5" size="0.005 0.5" rgba="0 1 0 0.3" type="cylinder" group="1"/>
+            </body>
+
+            <!-- 手掌主体 -->
+            <body name="l_palm" pos="0 0 0">
+                <geom name="l_palm_vis" type="mesh" mesh="l_palm_vis" material="l_base_material" group="1" contype="0" conaffinity="0"/>
+                <geom name="l_palm_col" type="mesh" mesh="l_palm_col" mass="0.53930141"/>
+                
+                <!-- 末端连接件 -->
+                <body name="l_hand_ee" pos="0 0 0.065">
+                    <geom name="l_hand_ee_vis" type="mesh" mesh="l_hand_ee_vis" material="l_base_material" group="1" contype="0" conaffinity="0"/>
+                    <geom name="l_hand_ee_col" type="mesh" mesh="l_hand_ee_col" mass="0.00000565"/>
+                </body>
+                
+                <!-- 手背连接件 -->
+                <body name="l_hand_back" pos="0 0 0.065">
+                    <geom name="l_hand_back_vis" type="mesh" mesh="l_hand_back_vis" material="l_white_material" group="1" contype="0" conaffinity="0"/>
+                    <geom name="l_hand_back_col" type="mesh" mesh="l_hand_back_col" mass="0.00000002"/>
+                </body>
+
+                <!-- 拇指 -->
+                <body name="l_thumb" pos="0 0 0">
+                    <body name="l_thumb_bend" pos="0.0095 -0.0228 0.0305">
+                        <joint name="joint_l_thumb_bend" type="hinge" pos="0 0 0" axis="0 0 1" range="0 1.832" limited="true" damping="1"/>
+                        <geom name="l_thumb_bend_vis" type="mesh" mesh="l_thumb_bend_vis" material="l_thumb_material" group="1" contype="0" conaffinity="0"/>
+                        <geom name="l_thumb_bend_col" type="mesh" mesh="l_thumb_bend_col" mass="0.01151453"/>
+                        
+                        <body name="l_thumb_rota1" pos="0.0083177 -0.028599 -0.00178" quat="0.983 0.129 0.129 0.017">
+                            <joint name="joint_l_thumb_rota1" type="hinge" pos="0 0 0" axis="-1 0 0" range="-0.698 1.57" limited="true" damping="1"/>
+                            <geom name="l_thumb_rota1_vis" type="mesh" mesh="l_thumb_rota1_vis" material="l_thumb_material" group="1" contype="0" conaffinity="0"/>
+                            <geom name="l_thumb_rota1_col" type="mesh" mesh="l_thumb_rota1_col" mass="0.1322853"/>
+                            
+                            <body name="l_thumb_rotaback1" pos="0 -0.0553000000000004 0">
+                                <geom name="l_thumb_rotaback1_vis" type="mesh" mesh="l_thumb_rotaback1_vis" material="l_white_material" group="1" contype="0" conaffinity="0"/>
+                                <geom name="l_thumb_rotaback1_col" type="mesh" mesh="l_thumb_rotaback1_col" mass="0.00000006"/>
+                            </body>
+                            
+                            <body name="l_thumb_rota2" pos="0 -0.0553 0">
+                                <joint name="joint_l_thumb_rota2" type="hinge" pos="0 0 0" axis="-1 0 0" range="0 1.57" limited="true" damping="1"/>
+                                <geom name="l_thumb_rota2_vis" type="mesh" mesh="l_thumb_rota2_vis" material="l_thumb_material" group="1" contype="0" conaffinity="0"/>
+                                <geom name="l_thumb_rota2_col" type="mesh" mesh="l_thumb_rota2_col" mass="0.03516871"/>
+                                
+                                <body name="l_thumb_rotaback2" pos="0 -0.0499881470979494 0">
+                                    <geom name="l_thumb_rotaback2_vis" type="mesh" mesh="l_thumb_rotaback2_vis" material="l_white_material" group="1" contype="0" conaffinity="0"/>
+                                    <geom name="l_thumb_rotaback2_col" type="mesh" mesh="l_thumb_rotaback2_col" mass="0.00000004"/>
+                                </body>
+                                
+                                <body name="l_thumb_tip" pos="0 -0.0499881470979494 0">
+                                    <geom name="l_thumb_tip_vis" type="mesh" mesh="l_thumb_tip_vis" material="l_thumb_distal_material" group="1" contype="0" conaffinity="0"/>
+                                    <geom name="l_thumb_tip_col" type="mesh" mesh="l_thumb_tip_col" mass="0.00000565"/>
+                                </body>
+                            </body>
+                        </body>
+                    </body>
+                </body>
+
+                <!-- 食指 -->
+                <body name="l_index" pos="0 0 0">
+                    <body name="l_index_bend" pos="0.0065 -0.0265 0.0899">
+                        <joint name="joint_l_index_bend" type="hinge" pos="0 0 0" axis="1 0 0" range="-0.174 0.174" limited="true" damping="1"/>
+                        <geom name="l_index_bend_vis" type="mesh" mesh="l_index_bend_vis" material="l_index_material" group="1" contype="0" conaffinity="0"/>
+                        <geom name="l_index_bend_col" type="mesh" mesh="l_index_bend_col" mass="0.068721"/>
+                        
+                        <body name="l_index_rota1" pos="0 0 0.0178">
+                            <joint name="joint_l_index_rota1" type="hinge" pos="0 0 0" axis="0 1 0" range="0 1.919" limited="true" damping="1"/>
+                            <geom name="l_index_rota1_vis" type="mesh" mesh="l_index_rota1_vis" material="l_index_material" group="1" contype="0" conaffinity="0"/>
+                            <geom name="l_index_rota1_col" type="mesh" mesh="l_index_rota1_col" mass="0.06298297"/>
+                            
+                            <body name="l_index_rotaback1" pos="0 0 0.0558">
+                                <geom name="l_index_rotaback1_vis" type="mesh" mesh="l_index_rotaback1_vis" material="l_white_material" group="1" contype="0" conaffinity="0"/>
+                                <geom name="l_index_rotaback1_col" type="mesh" mesh="l_index_rotaback1_col" mass="0.00000002"/>
+                            </body>
+                            
+                            <body name="l_index_rota2" pos="0 0 0.0558">
+                                <joint name="joint_l_index_rota2" type="hinge" pos="0 0 0" axis="0 1 0" range="0 1.919" limited="true" damping="1"/>
+                                <geom name="l_index_rota2_vis" type="mesh" mesh="l_index_rota2_vis" material="l_index_material" group="1" contype="0" conaffinity="0"/>
+                                <geom name="l_index_rota2_col" type="mesh" mesh="l_index_rota2_col" mass="0.01582395"/>
+                                
+                                <body name="l_index_rotaback2" pos="0 0 0.0422482924089404">
+                                    <geom name="l_index_rotaback2_vis" type="mesh" mesh="l_index_rotaback2_vis" material="l_white_material" group="1" contype="0" conaffinity="0"/>
+                                    <geom name="l_index_rotaback2_col" type="mesh" mesh="l_index_rotaback2_col" mass="0.00000001"/>
+                                </body>
+                                
+                                <body name="l_index_tip" pos="0 0 0.0422482924089404">
+                                    <geom name="l_index_tip_vis" type="mesh" mesh="l_index_tip_vis" material="l_index_material" group="1" contype="0" conaffinity="0"/>
+                                    <geom name="l_index_tip_col" type="mesh" mesh="l_index_tip_col" mass="0.00000565"/>
+                                </body>
+                            </body>
+                        </body>
+                    </body>
+                </body>
+                <!-- 中指 -->
+                <body name="l_middle" pos="0 0 0">
+                    <body name="l_middle1" pos="0.0065 -0.004 0.1082">
+                        <joint name="joint_l_middle1" type="hinge" pos="0 0 0" axis="0 1 0" range="0 1.919" limited="true" damping="1"/>
+                        <geom name="l_middle1_vis" type="mesh" mesh="l_middle1_vis" material="l_middle_material" group="1" contype="0" conaffinity="0"/>
+                        <geom name="l_middle1_col" type="mesh" mesh="l_middle1_col" mass="0.06298297"/>
+                        
+                        <body name="l_middle_back1" pos="0 0 0.0557999999999999">
+                            <geom name="l_middle_back1_vis" type="mesh" mesh="l_middle_back1_vis" material="l_white_material" group="1" contype="0" conaffinity="0"/>
+                            <geom name="l_middle_back1_col" type="mesh" mesh="l_middle_back1_col" mass="0.00000002"/>
+                        </body>
+                        
+                        <body name="l_middle2" pos="0 0 0.0558">
+                            <joint name="joint_l_middle2" type="hinge" pos="0 0 0" axis="0 1 0" range="0 1.919" limited="true" damping="1"/>
+                            <geom name="l_middle2_vis" type="mesh" mesh="l_middle2_vis" material="l_middle_material" group="1" contype="0" conaffinity="0"/>
+                            <geom name="l_middle2_col" type="mesh" mesh="l_middle2_col" mass="0.01582395"/>
+                            
+                            <body name="l_middle_back2" pos="0 0 0.0422482924089405">
+                                <geom name="l_middle_back2_vis" type="mesh" mesh="l_middle_back2_vis" material="l_white_material" group="1" contype="0" conaffinity="0"/>
+                                <geom name="l_middle_back2_col" type="mesh" mesh="l_middle_back2_col" mass="0.00000001"/>
+                            </body>
+                            
+                            <body name="l_middle_tip" pos="0 0 0.0422482924089405">
+                                <geom name="l_middle_tip_vis" type="mesh" mesh="l_middle_tip_vis" material="l_middle_material" group="1" contype="0" conaffinity="0"/>
+                                <geom name="l_middle_tip_col" type="mesh" mesh="l_middle_tip_col" mass="0.00000565"/>
+                            </body>
+                        </body>
+                    </body>
+                </body>
+                <!-- 无名指 -->
+                <body name="l_ring" pos="0 0 0">
+                    <body name="l_ring1" pos="0.0065 0.016 0.1052">
+                        <joint name="joint_l_ring1" type="hinge" pos="0 0 0" axis="0 1 0" range="0 1.919" limited="true" damping="1"/>
+                        <geom name="l_ring1_vis" type="mesh" mesh="l_ring1_vis" material="l_ring_material" group="1" contype="0" conaffinity="0"/>
+                        <geom name="l_ring1_col" type="mesh" mesh="l_ring1_col" mass="0.06298297"/>
+                        
+                        <body name="l_ring_back1" pos="0 0 0.0557999999999999">
+                            <geom name="l_ring_back1_vis" type="mesh" mesh="l_ring_back1_vis" material="l_white_material" group="1" contype="0" conaffinity="0"/>
+                            <geom name="l_ring_back1_col" type="mesh" mesh="l_ring_back1_col" mass="0.00000002"/>
+                        </body>
+                        
+                        <body name="l_ring2" pos="0 0 0.0558">
+                            <joint name="joint_l_ring2" type="hinge" pos="0 0 0" axis="0 1 0" range="0 1.919" limited="true" damping="1"/>
+                            <geom name="l_ring2_vis" type="mesh" mesh="l_ring2_vis" material="l_ring_material" group="1" contype="0" conaffinity="0"/>
+                            <geom name="l_ring2_col" type="mesh" mesh="l_ring2_col" mass="0.01582395"/>
+                            
+                            <body name="l_ring_back2" pos="0 0 0.0422482924089406">
+                                <geom name="l_ring_back2_vis" type="mesh" mesh="l_ring_back2_vis" material="l_white_material" group="1" contype="0" conaffinity="0"/>
+                                <geom name="l_ring_back2_col" type="mesh" mesh="l_ring_back2_col" mass="0.00000001"/>
+                            </body>
+                            
+                            <body name="l_ring_tip" pos="0 0 0.0422482924089406">
+                                <geom name="l_ring_tip_vis" type="mesh" mesh="l_ring_tip_vis" material="l_ring_material" group="1" contype="0" conaffinity="0"/>
+                                <geom name="l_ring_tip_col" type="mesh" mesh="l_ring_tip_col" mass="0.00000565"/>
+                            </body>
+                        </body>
+                    </body>
+                </body>
+
+                <!-- 小指 -->
+                <body name="l_pinky" pos="0 0 0">
+                    <body name="l_pinky1" pos="0.0065 0.036 0.1022">
+                        <joint name="joint_l_pinky1" type="hinge" pos="0 0 0" axis="0 1 0" range="0 1.919" limited="true" damping="1"/>
+                        <geom name="l_pinky1_vis" type="mesh" mesh="l_pinky1_vis" material="l_pinky_material" group="1" contype="0" conaffinity="0"/>
+                        <geom name="l_pinky1_col" type="mesh" mesh="l_pinky1_col" mass="0.06298297"/>
+                        
+                        <body name="l_pinky_back1" pos="0 0 0.0558">
+                            <geom name="l_pinky_back1_vis" type="mesh" mesh="l_pinky_back1_vis" material="l_white_material" group="1" contype="0" conaffinity="0"/>
+                            <geom name="l_pinky_back1_col" type="mesh" mesh="l_pinky_back1_col" mass="0.00000002"/>
+                        </body>
+                        
+                        <body name="l_pinky2" pos="0 0 0.0558">
+                            <joint name="joint_l_pinky2" type="hinge" pos="0 0 0" axis="0 1 0" range="0 1.919" limited="true" damping="1"/>
+                            <geom name="l_pinky2_vis" type="mesh" mesh="l_pinky2_vis" material="l_pinky_material" group="1" contype="0" conaffinity="0"/>
+                            <geom name="l_pinky2_col" type="mesh" mesh="l_pinky2_col" mass="0.01582395"/>
+                            
+                            <body name="l_pinky_back2" pos="0 0 0.042248">
+                                <geom name="l_pinky_back2_vis" type="mesh" mesh="l_pinky_back2_vis" material="l_white_material" group="1" contype="0" conaffinity="0"/>
+                                <geom name="l_pinky_back2_col" type="mesh" mesh="l_pinky_back2_col" mass="0.00000001"/>
+                            </body>
+                            
+                            <body name="l_pinky_tip" pos="0 0 0.0422482924089406">
+                                <geom name="l_pinky_tip_vis" type="mesh" mesh="l_pinky_tip_vis" material="l_pinky_material" group="1" contype="0" conaffinity="0"/>
+                                <geom name="l_pinky_tip_col" type="mesh" mesh="l_pinky_tip_col" mass="0.00000565"/>
+                            </body>
+                        </body>
+                    </body>
+                </body>
+
+            </body>
+        </body>
+    </worldbody>
+
+    <contact>
+        <exclude name="exclude_palm_thumb" body1="l_thumb_bend" body2="l_palm"/>
+        <exclude name="exclude_palm_index" body1="l_index_bend" body2="l_palm"/>
+        <exclude name="exclude_palm_middle" body1="l_middle1" body2="l_palm"/>
+        <exclude name="exclude_palm_ring" body1="l_ring1" body2="l_palm"/>
+        <exclude name="exclude_palm_pinky" body1="l_pinky1" body2="l_palm"/>
+        <exclude name="exclude_thumb_bend_rota1" body1="l_thumb_bend" body2="l_thumb_rota1"/>
+        <exclude name="exclude_thumb_rota1_rota2" body1="l_thumb_rota1" body2="l_thumb_rota2"/>
+        <exclude name="exclude_index_bend_rota1" body1="l_index_bend" body2="l_index_rota1"/>
+        <exclude name="exclude_index_rota1_rota2" body1="l_index_rota1" body2="l_index_rota2"/>
+        <exclude name="exclude_middle1_middle2" body1="l_middle1" body2="l_middle2"/>
+        <exclude name="exclude_ring1_ring2" body1="l_ring1" body2="l_ring2"/>
+        <exclude name="exclude_pinky1_pinky2" body1="l_pinky1" body2="l_pinky2"/>
+    </contact>
+
+    <actuator>
+        <position joint="joint_l_thumb_bend" name="thumb_bend_drive" ctrlrange="0 1.832" kp="10" forcelimited="true" forcerange="-20 20"/>
+        <position joint="joint_l_thumb_rota1" name="thumb_rota1_drive" ctrlrange="-0.698 1.57" kp="10" forcelimited="true" forcerange="-20 20"/>
+        <position joint="joint_l_thumb_rota2" name="thumb_rota2_drive" ctrlrange="0 1.57" kp="10" forcelimited="true" forcerange="-20 20"/>
+        <position joint="joint_l_index_bend" name="index_bend_drive" ctrlrange="-0.174 0.174" kp="10" forcelimited="true" forcerange="-20 20"/>
+        <position joint="joint_l_index_rota1" name="index_rota1_drive" ctrlrange="0 1.919" kp="10" forcelimited="true" forcerange="-20 20"/>
+        <position joint="joint_l_index_rota2" name="index_rota2_drive" ctrlrange="0 1.919" kp="10" forcelimited="true" forcerange="-20 20"/>
+        <position joint="joint_l_middle1" name="middle1_drive" ctrlrange="0 1.919" kp="10" forcelimited="true" forcerange="-20 20"/>
+        <position joint="joint_l_middle2" name="middle2_drive" ctrlrange="0 1.919" kp="10" forcelimited="true" forcerange="-20 20"/>
+        <position joint="joint_l_ring1" name="ring1_drive" ctrlrange="0 1.919" kp="10" forcelimited="true" forcerange="-20 20"/>
+        <position joint="joint_l_ring2" name="ring2_drive" ctrlrange="0 1.919" kp="10" forcelimited="true" forcerange="-20 20"/>
+        <position joint="joint_l_pinky1" name="pinky1_drive" ctrlrange="0 1.919" kp="10" forcelimited="true" forcerange="-20 20"/>
+        <position joint="joint_l_pinky2" name="pinky2_drive" ctrlrange="0 1.919" kp="10" forcelimited="true" forcerange="-20 20"/>
+    </actuator>
+
+    <sensor>
+        <force name="force_ee" site="ft_frame"/>
+        <torque name="torque_ee" site="ft_frame"/>
+    </sensor>
+
+</mujoco>
